@@ -1,0 +1,9 @@
+{
+  "description": "CPU-only Qwen3-TTS VoiceDesign CLI for generating reference WAV files.",
+  "version_source": "version-arg",
+  "version_ref": "QWEN_TTS_VERSION",
+  "platforms": "linux/amd64,linux/arm64",
+  "builder": "native",
+  "watch": ["qwen-voice-design/**"],
+  "ignore": ["qwen-voice-design/**/*.md"]
+}
