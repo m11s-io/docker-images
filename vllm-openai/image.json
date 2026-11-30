@@ -5,18 +5,15 @@
   "platforms": "linux/amd64",
   "free_space": true,
   "variants": {
-    "orjson": {
-      "description": "vLLM OpenAI server image with faster orjson serialization.",
-      "tag_suffix": "-orjson",
-      "latest": "latest-orjson",
-      "watch": ["scripts/image_tags.py", "vllm-openai/Dockerfile"]
-    },
     "audio": {
       "description": "vLLM OpenAI server image with audio transcription dependencies.",
       "dockerfile": "vllm-openai/Dockerfile.audio",
       "tag_suffix": "-audio",
       "latest": "latest-audio",
-      "watch": ["scripts/image_tags.py", "vllm-openai/Dockerfile.audio"]
+      "watch": [
+        "scripts/image_tags.py",
+        "vllm-openai/Dockerfile.audio"
+      ]
     }
   }
 }
