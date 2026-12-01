@@ -102,7 +102,13 @@
         "https://deb.debian.org/debian?suite=bookworm-updates&components=main&binaryArch=amd64",
         "https://deb.debian.org/debian-security?suite=bookworm-security&components=main&binaryArch=amd64"
       ],
-      "groupName": "Bookworm apt packages"
+      "groupName": "Bookworm apt packages",
+      "minimumReleaseAge": "0 days",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "ignoreTests": false,
+      "rebaseWhen": "behind-base-branch"
     },
     {
       "description": "Track ROCm image apt pins against Ubuntu resolute, not Debian",
@@ -117,8 +123,13 @@
         "https://archive.ubuntu.com/ubuntu?suite=resolute-updates&components=main,universe&binaryArch=amd64",
         "https://security.ubuntu.com/ubuntu?suite=resolute-security&components=main,universe&binaryArch=amd64"
       ],
-      "groupName": "ComfyUI ROCm dependencies",
-      "automerge": false
+      "groupName": "ComfyUI ROCm apt packages",
+      "minimumReleaseAge": "0 days",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "ignoreTests": false,
+      "rebaseWhen": "behind-base-branch"
     },
     {
       "description": "Keep standard Timestral serving on KServe-supported Python 3.13",
