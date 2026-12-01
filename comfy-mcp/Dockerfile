@@ -4,7 +4,7 @@
 # deliberately not bundled: comfy-mcp is a thin wrapper over comfy-cli, and
 # the GPU runtime is provided by m11s/comfyui.
 
-FROM python:3.15.2-slim-bookworm@sha256:4d54a654d391909a6c0de8035e15c01ad196d31e4a1552bb328bf1181e4d393a AS builder
+FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS builder
 
 # renovate: datasource=github-tags depName=Comfy-Org/comfy-cli
 ARG COMFY_CLI_REF=v1.29.0
@@ -25,7 +25,7 @@ RUN git clone --depth 1 --branch "${COMFY_CLI_REF}" https://github.com/Comfy-Org
     /opt/venv/bin/comfy --version && \
     /opt/venv/bin/comfy-mcp --version
 
-FROM python:3.15.2-slim-bookworm@sha256:4d54a654d391909a6c0de8035e15c01ad196d31e4a1552bb328bf1181e4d393a
+FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c
 
 LABEL org.opencontainers.image.title="m11s/comfy-mcp" \
       org.opencontainers.image.description="Thin comfy-mcp and comfy-cli image with optional native Streamable HTTP transport"
