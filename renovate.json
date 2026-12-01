@@ -126,6 +126,12 @@
       "automerge": true
     },
     {
+      "description": "DeepSeek harness only ships prereleases: follow release candidates across versions",
+      "matchPackageNames": ["deepseek-ai/deepseek-harness"],
+      "ignoreUnstable": false,
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+(-rc\\.\\d+)?$/"
+    },
+    {
       "description": "Keep standard Timestral serving on KServe-supported Python 3.13",
       "matchPackageNames": ["python"],
       "matchFileNames": ["timestral/Dockerfile.*", "timestral/dependencies/**", "timestral/openvino/**"],
@@ -146,7 +152,7 @@
       "customType": "regex",
       "description": "Update the DeepSeek release and its source commit together",
       "managerFilePatterns": ["/^deepseek-harness\\/Dockerfile$/"],
-      "matchStrings": ["ARG DSH_REF=(?<currentValue>dsh-v\\S+)\\s+ARG DSH_COMMIT=(?<currentDigest>[a-f0-9]{40})"],
+      "matchStrings": ["ARG DSH_REF=dsh-v(?<currentValue>\\S+)\\s+ARG DSH_COMMIT=(?<currentDigest>[a-f0-9]{40})"],
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "deepseek-ai/deepseek-harness",
       "extractVersionTemplate": "^dsh-v(?<version>.+)$",
