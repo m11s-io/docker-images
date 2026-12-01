@@ -74,6 +74,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.changes.outputs.standard) }}
+    # One build per image and ref at a time, so an older commit cannot overwrite
+    # tags such as latest after a newer one. PR diffs are cumulative, so older PR
+    # runs are cancelled; main diffs are per push, so main runs queue instead.
+    concurrency:
+      group: image-${{ matrix.id }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     uses: m11s-io/.github/.github/workflows/container-image.yml@fd30388e2c4782d08d8a92ae8e48884cf1a280d8 # main
     permissions:
       contents: read
@@ -100,6 +106,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.changes.outputs.native) }}
+    # One build per image and ref at a time, so an older commit cannot overwrite
+    # tags such as latest after a newer one. PR diffs are cumulative, so older PR
+    # runs are cancelled; main diffs are per push, so main runs queue instead.
+    concurrency:
+      group: image-${{ matrix.id }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     uses: docker/github-builder/.github/workflows/build.yml@cbc9d42f8c89a55623392aadd03600965b80e963 # v1
     permissions:
       contents: read
