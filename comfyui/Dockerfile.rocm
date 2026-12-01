@@ -21,10 +21,10 @@ ENV COMFYUI_BACKEND=rocm
 # Keep a C compiler for runtime-generated launchers.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        ca-certificates=20260816ubuntu0.26.04.1 \
+        ca-certificates=20261130ubuntu0.26.04.1 \
         python3-venv=3.14.3-0ubuntu2 \
         gcc=4:15.2.0-5ubuntu1 \
-        libc6-dev=2.43-2ubuntu2.4 \
+        libc6-dev=2.43-2ubuntu2.7 \
         git=1:2.53.0-1ubuntu1.1 \
         libx11-6=2:1.8.13-1ubuntu0.1 \
         libxcb1=1.17.0-2ubuntu1 \
