@@ -6,9 +6,10 @@
 
 FROM python:3.15.2-slim-bookworm@sha256:4d54a654d391909a6c0de8035e15c01ad196d31e4a1552bb328bf1181e4d393a AS builder
 
-ARG COMFY_CLI_REF=v1.22.0
+# renovate: datasource=github-tags depName=Comfy-Org/comfy-cli
+ARG COMFY_CLI_REF=v1.29.0
 # renovate: datasource=github-tags depName=Comfy-Org/comfy-mcp
-ARG COMFY_MCP_REF=v0.10.0
+ARG COMFY_MCP_REF=v0.11.0
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends git=1:2.39.5-0+deb12u3 && \
