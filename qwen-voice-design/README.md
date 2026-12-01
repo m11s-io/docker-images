@@ -7,7 +7,12 @@ of disk space for the model and start with a short sentence. The CLI defaults
 to bfloat16 to reduce RAM use. Use `--dtype float32` if your CPU needs it
 and has enough RAM.
 
-## Generate a catalog narrator
+For GPU inference or an HTTP speech API, use the official
+[vLLM-Omni](https://github.com/vllm-project/vllm-omni) images instead
+(`vllm/vllm-omni` for CUDA, `vllm/vllm-omni-rocm` for ROCm), which serve
+Qwen3-TTS VoiceDesign directly.
+
+## Generate a voice
 
 ```sh
 docker pull m11s/qwen-voice-design:0.1.1
@@ -17,16 +22,14 @@ docker run --rm \
   --mount type=bind,source="$PWD/voice-output",target=/output \
   m11s/qwen-voice-design:0.1.1 \
   --language English \
-  --description "A warm, conversational shop assistant with a relaxed pace. Pronounce brand names, quantities, and prices clearly. Pause briefly between options." \
-  --text "I found three oat milk options. The cheapest is two euros for one liter." \
+  --description "A warm, conversational narrator with a relaxed pace and clear pronunciation." \
+  --text "Welcome. This is a short sample of the designed voice." \
   --output narrator.wav
 ```
 
-The WAV is saved to `voice-output/narrator.wav`. Keep the exact `--text` as the
-reference transcript when registering the WAV with a Qwen3-TTS Base predictor.
-
-For the Meilisearch PoC, register it as `catalog-narrator` and set
-`TTS_VOICE=catalog-narrator` on the app server to use it for **Read aloud**.
+The WAV is saved to `voice-output/narrator.wav`. To clone this voice with a
+Qwen3-TTS Base model, use the WAV as reference audio and the exact `--text` as
+its reference transcript.
 
 ## Build from source
 
