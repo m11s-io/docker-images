@@ -8,6 +8,7 @@ import socket
 import sys
 import tempfile
 from contextlib import closing
+from importlib.metadata import version
 from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
@@ -25,7 +26,7 @@ async def check_session(streams):
         assert not result.is_error, result
         info = json.loads(next(block.text for block in result.content if block.type == "text"))
         compatibility = info["compatibility"]
-        assert compatibility["comfy_cli_version"] == "1.22.0", compatibility
+        assert compatibility["comfy_cli_version"] == version("comfy-cli"), compatibility
         assert compatibility["envelope_schema_major"] == 1, compatibility
 
 
