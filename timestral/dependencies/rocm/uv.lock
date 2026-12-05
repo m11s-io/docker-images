@@ -1249,7 +1249,7 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-asyncio", specifier = "==1.5.0" },
-    { name = "tritonclient", extras = ["http", "grpc"], specifier = "==2.73.0" },
+    { name = "tritonclient", extras = ["http", "grpc"], specifier = "==2.75.0" },
 ]
 
 [[package]]
@@ -1298,7 +1298,7 @@ wheels = [
 
 [[package]]
 name = "tritonclient"
-version = "2.73.0"
+version = "2.75.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ml-dtypes" },
@@ -1307,7 +1307,7 @@ dependencies = [
     { name = "urllib3" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6e/76/8441f5e433c3e0e12914caee72102f80bff0cb0af9628a5060659fc1e374/tritonclient-2.73.0-py3-none-any.whl", hash = "sha256:1f5cec19b0568e037ec4d716ae702984b3ab93e35f72b8f72c5135374dd2be9a", size = 108282, upload-time = "2026-09-30T20:17:45.218Z" },
+    { url = "https://files.pythonhosted.org/packages/51/9a/ed772828209b80f4bf72db2767b5502d912e9bd5e7cd776f8b65491877f4/tritonclient-2.75.0-py3-none-any.whl", hash = "sha256:ccd947c1b9972b845db3e482d5f884fb60b2b2cef66e1c1933962a1f985ca008", size = 109216, upload-time = "2026-11-17T22:24:21.928Z" },
 ]
 
 [package.optional-dependencies]
