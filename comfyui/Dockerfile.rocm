@@ -24,7 +24,7 @@ RUN apt-get update && \
         ca-certificates=20261130ubuntu0.26.04.1 \
         python3-venv=3.14.3-0ubuntu2 \
         gcc=4:15.2.0-5ubuntu1 \
-        libc6-dev=2.43-2ubuntu2.7 \
+        libc6-dev=2.43-2ubuntu2.8 \
         git=1:2.53.0-1ubuntu1.2 \
         libx11-6=2:1.8.13-1ubuntu0.1 \
         libxcb1=1.17.0-2ubuntu1 \
