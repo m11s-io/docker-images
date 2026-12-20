@@ -32,7 +32,10 @@ class TimestralRuntimeTest(unittest.TestCase):
         self.assertIn('--project timestral/dependencies/cpu',
                       (ROOT/'timestral/ci/check-unit.sh').read_text())
         self.assertIn("needs.changes.outputs.timestral-required == 'true'",job)
-        build=workflow.split('  build-standard:',1)[1].split('  native-build:',1)[0]
+        standard=workflow.split('  build-standard:',1)[1].split('  build-timestral:',1)[0]
+        self.assertIn('needs: [changes]',standard)
+        self.assertNotIn('timestral-tests',standard)
+        build=workflow.split('  build-timestral:',1)[1].split('  native-build:',1)[0]
         self.assertIn('needs: [changes, timestral-tests]',build)
 
     def test_cpu_uses_frozen_lock_and_cuda_uses_same_torch_release(self):

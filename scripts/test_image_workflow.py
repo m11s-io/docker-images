@@ -59,22 +59,33 @@ class ImageWorkflowTest(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         output = dict(line.split("=", 1) for line in result.stdout.splitlines())
-        rows = json.loads(output["matrix-standard"])["include"]
+        self.assertEqual(output["has-standard"], "false")
+        rows = json.loads(output["matrix-timestral"])["include"]
         self.assertEqual([row["id"] for row in rows], ["timestral-openvino"])
         self.assertEqual(output["timestral-required"], "true")
         self.assertEqual(output["timestral-openvino-selected"], "true")
+
+    def test_mixed_builds_only_gate_timestral_images(self):
+        outputs = selector_outputs("--selected", "all")
+        groups = {name: {r["id"] for r in json.loads(outputs["matrix-" + name])["include"]}
+                  for name in ("standard", "timestral", "native")}
+        self.assertTrue({"comfyui-cuda", "comfyui-rocm"} <= groups["standard"])
+        ids = json.loads(outputs["selected-ids"])
+        self.assertEqual(groups["timestral"], {i for i in ids if i.startswith("timestral-")})
+        self.assertEqual(set.union(*groups.values()), set(ids))
+        self.assertEqual(sum(map(len, groups.values())), len(ids))
 
     def test_aggregate_gate_accepts_empty_and_successful_selected_runs(self):
         script = aggregate_gate_script()
         empty = {
             "CHANGES_RESULT": "success", "STANDARD_RESULT": "skipped", "HAS_STANDARD": "false",
             "NATIVE_RESULT": "skipped", "HAS_NATIVE": "false", "TIMESTRAL_RESULT": "skipped",
-            "TIMESTRAL_REQUIRED": "false",
+            "TIMESTRAL_REQUIRED": "false", "TIMESTRAL_BUILD_RESULT": "skipped",
         }
         selected = {
             "CHANGES_RESULT": "success", "STANDARD_RESULT": "success", "HAS_STANDARD": "true",
             "NATIVE_RESULT": "success", "HAS_NATIVE": "true", "TIMESTRAL_RESULT": "success",
-            "TIMESTRAL_REQUIRED": "true",
+            "TIMESTRAL_REQUIRED": "true", "TIMESTRAL_BUILD_RESULT": "success",
         }
         for env in (empty, selected):
             with self.subTest(env=env):
@@ -84,9 +95,10 @@ class ImageWorkflowTest(unittest.TestCase):
         base = {
             "CHANGES_RESULT": "success", "STANDARD_RESULT": "success", "HAS_STANDARD": "true",
             "NATIVE_RESULT": "skipped", "HAS_NATIVE": "false", "TIMESTRAL_RESULT": "skipped",
-            "TIMESTRAL_REQUIRED": "false",
+            "TIMESTRAL_REQUIRED": "false", "TIMESTRAL_BUILD_RESULT": "skipped",
         }
         failures = (
+            {**base, "TIMESTRAL_RESULT": "success", "TIMESTRAL_REQUIRED": "true", "TIMESTRAL_BUILD_RESULT": "failure"},
             {**base, "STANDARD_RESULT": "failure"},
             {**base, "NATIVE_RESULT": "cancelled", "HAS_NATIVE": "true"},
             {**base, "CHANGES_RESULT": "cancelled"},

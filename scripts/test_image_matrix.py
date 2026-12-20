@@ -53,9 +53,9 @@ class ImageMatrixTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in specific["standard"]["include"]], ["multi-gpu"])
 
     def test_native_defaults_and_semantic_flags(self):
+        self.image("browser", {"version": "1", "builder": "native"})
         self.image("timestral", {"variants": {"openvino": {
-            "version": "1", "builder": "native", "timestral": True,
-            "timestral_openvino": True,
+            "version": "1", "timestral": True, "timestral_openvino": True,
         }}})
         result = build_matrix(self.root, "workflow_dispatch", "all", SHA)
         row = result["native"]["include"][0]
@@ -63,6 +63,12 @@ class ImageMatrixTest(unittest.TestCase):
         self.assertEqual(row["cache_mode"], "min")
         self.assertTrue(result["timestral_required"])
         self.assertTrue(result["timestral_openvino_selected"])
+        self.assertEqual(result["timestral"]["include"][0]["id"], "timestral-openvino")
+
+    def test_native_builder_cannot_bypass_timestral_acceptance(self):
+        self.image("timestral", {"version": "1", "builder": "native", "timestral": True})
+        with self.assertRaisesRegex(ValueError, "Timestral acceptance"):
+            build_matrix(self.root, "workflow_dispatch", "all", SHA)
 
     def test_invalid_manifest_fails_before_path_selection(self):
         self.image("bad", {"version": "1", "mystery": True})

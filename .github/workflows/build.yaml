@@ -29,6 +29,7 @@ jobs:
       pull-requests: read
     outputs:
       standard: ${{ steps.select.outputs.matrix-standard }}
+      timestral: ${{ steps.select.outputs.matrix-timestral }}
       native: ${{ steps.select.outputs.matrix-native }}
       has-standard: ${{ steps.select.outputs.has-standard }}
       has-native: ${{ steps.select.outputs.has-native }}
@@ -69,7 +70,7 @@ jobs:
     uses: ./.github/workflows/timestral-standard.yaml
 
   build-standard:
-    needs: [changes, timestral-tests]
+    needs: [changes]
     if: ${{ !failure() && !cancelled() && needs.changes.outputs.has-standard == 'true' }}
     strategy:
       fail-fast: false
@@ -81,7 +82,7 @@ jobs:
     uses: m11s-io/.github/.github/workflows/container-image.yml@95f53f67d4fd130efd8627cc9c633ef737364ca2 # main
     permissions:
       contents: read
-    with:
+    with: &standard-inputs
       source-ref: ${{ github.sha }}
       context: ${{ matrix.build_context }}
       dockerfile: ${{ matrix.dockerfile }}
@@ -94,9 +95,22 @@ jobs:
       description: ${{ matrix.description }}
       readme-file: ${{ matrix.readme_file }}
       push: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.skip_push) }}
-    secrets:
+    secrets: &standard-secrets
       DOCKER_USER: ${{ secrets.DOCKER_USER }}
       DOCKER_PASS: ${{ secrets.DOCKER_PASS }}
+
+  build-timestral:
+    needs: [changes, timestral-tests]
+    if: ${{ !cancelled() && needs.changes.outputs.timestral-required == 'true' && needs.timestral-tests.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.changes.outputs.timestral) }}
+    concurrency: *image-concurrency
+    uses: m11s-io/.github/.github/workflows/container-image.yml@95f53f67d4fd130efd8627cc9c633ef737364ca2 # main
+    permissions:
+      contents: read
+    with: *standard-inputs
+    secrets: *standard-secrets
 
   native-build:
     needs: [changes]
@@ -132,7 +146,7 @@ jobs:
           password: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.skip_push)) && secrets.DOCKER_PASS || '' }}
 
   image-checks:
-    needs: [changes, build-standard, native-build, timestral-tests]
+    needs: [changes, build-standard, native-build, timestral-tests, build-timestral]
     if: ${{ always() && github.event_name == 'pull_request' }}
     runs-on: ubuntu-26.04
     permissions: {}
@@ -144,13 +158,20 @@ jobs:
           HAS_STANDARD: ${{ needs.changes.outputs.has-standard }}
           NATIVE_RESULT: ${{ needs.native-build.result }}
           HAS_NATIVE: ${{ needs.changes.outputs.has-native }}
+          TIMESTRAL_BUILD_RESULT: ${{ needs.build-timestral.result }}
           TIMESTRAL_RESULT: ${{ needs.timestral-tests.result }}
           TIMESTRAL_REQUIRED: ${{ needs.changes.outputs.timestral-required }}
         run: |
           test "$CHANGES_RESULT" = success
           if [[ "$HAS_STANDARD" == true ]]; then test "$STANDARD_RESULT" = success; else test "$HAS_STANDARD" = false && test "$STANDARD_RESULT" = skipped; fi
           if [[ "$HAS_NATIVE" == true ]]; then test "$NATIVE_RESULT" = success; else test "$HAS_NATIVE" = false && test "$NATIVE_RESULT" = skipped; fi
-          if [[ "$TIMESTRAL_REQUIRED" == true ]]; then test "$TIMESTRAL_RESULT" = success; else test "$TIMESTRAL_RESULT" = skipped; fi
+          if [[ "$TIMESTRAL_REQUIRED" == true ]]; then
+            test "$TIMESTRAL_RESULT" = success
+            test "$TIMESTRAL_BUILD_RESULT" = success
+          else
+            test "$TIMESTRAL_RESULT" = skipped
+            test "$TIMESTRAL_BUILD_RESULT" = skipped
+          fi
 
   native-description:
     needs: [changes, native-build]
@@ -200,11 +221,11 @@ jobs:
       - name: Publish MCP catalog
         run: bash comfy-mcp/ci/publish-catalog.sh
   publish-timestral-profiles:
-    needs: [changes, timestral-tests, build-standard]
+    needs: [changes, timestral-tests, build-timestral]
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main' &&
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-          !inputs.skip_push && needs.build-standard.result == 'success' && needs.timestral-tests.result == 'success' &&
+          !inputs.skip_push && needs.build-timestral.result == 'success' && needs.timestral-tests.result == 'success' &&
           needs.changes.outputs.timestral-openvino-selected == 'true' }}
     permissions:
       contents: read

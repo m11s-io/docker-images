@@ -208,7 +208,7 @@ def build_matrix(root, event, selected="all", sha="", base=None, head=None, chan
                       "scripts/test_image_tags.py"}
     shared_workflows = {".github/workflows/build.yaml", ".github/workflows/lint.yaml"}
     global_change = all_paths or any(p in shared_scripts or p in shared_workflows for p in changed_paths)
-    standard, native, selected_ids = [], [], []
+    standard, native, timestral, selected_ids = [], [], [], []
     for image in images:
         ident, folder = image["id"], image["folder"]
         if event == "workflow_dispatch":
@@ -243,11 +243,18 @@ def build_matrix(root, event, selected="all", sha="", base=None, head=None, chan
         tags = resolved_tags[ident]
         row["tags"] = tags
         row["meta-tags"] = "\n".join("type=raw,value=" + tag.split(":", 1)[1] for tag in tags)
-        (native if row["builder"] == "native" else standard).append(row)
+        if image.get("timestral"):
+            if row["builder"] != "standard":
+                _fail(f"{ident} requires the standard builder for Timestral acceptance")
+            timestral.append(row)
+        elif row["builder"] == "native":
+            native.append(row)
+        else:
+            standard.append(row)
     return {
         "standard": {"include": standard}, "native": {"include": native}, "selected_ids": selected_ids,
         "has_standard": bool(standard), "has_native": bool(native),
-        "timestral_required": any(x.get("timestral") for x in images if x["id"] in selected_ids),
+        "timestral": {"include": timestral}, "timestral_required": bool(timestral),
         "comfy_mcp_selected": any(x.get("comfy_mcp", x["id"] == "comfy-mcp") for x in images if x["id"] in selected_ids),
         "timestral_openvino_selected": any(x.get("timestral_openvino", x["id"] == "timestral-openvino") for x in images if x["id"] in selected_ids),
     }
@@ -266,7 +273,7 @@ def main(argv=None):
     changed = json.loads(args.changed_json) if args.changed_json is not None else None
     result = build_matrix(args.root, args.event, args.selected, args.sha, args.base, args.head, changed)
     for key, value in (("matrix-standard", result["standard"]), ("matrix-native", result["native"]),
-                       ("selected-ids", result["selected_ids"])):
+                       ("matrix-timestral", result["timestral"]), ("selected-ids", result["selected_ids"])):
         print(f"{key}=" + json.dumps(value, separators=(",", ":")))
     for key in ("has_standard", "has_native", "timestral_required", "comfy_mcp_selected", "timestral_openvino_selected"):
         print(key.replace("_", "-") + "=" + str(result[key]).lower())

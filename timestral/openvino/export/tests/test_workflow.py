@@ -39,10 +39,10 @@ class WorkflowTest(unittest.TestCase):
         workflow=yaml.safe_load((ROOT/'.github/workflows/build.yaml').read_text())
         job=workflow['jobs']['publish-timestral-profiles']
         self.assertEqual(job['uses'],'./.github/workflows/timestral-openvino.yaml')
-        self.assertEqual(job['needs'],['changes','timestral-tests','build-standard'])
+        self.assertEqual(job['needs'],['changes','timestral-tests','build-timestral'])
         self.assertTrue(job['with']['reuse-validation'])
         for condition in ("github.ref == 'refs/heads/main'", "github.event_name == 'push'",
-                          "!inputs.skip_push", "needs.build-standard.result == 'success'",
+                          "!inputs.skip_push", "needs.build-timestral.result == 'success'",
                           "needs.timestral-tests.result == 'success'",
                           "needs.changes.outputs.timestral-openvino-selected == 'true'"):
             self.assertIn(condition,job['if'])
