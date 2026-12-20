@@ -3,7 +3,8 @@ name = "timestral-openvino-export"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "torch==2.16.0",
+  # OpenVINO conversion still uses torch.jit.trace.
+  "torch==2.13.0",
   "openvino==2026.5.1",
   "numpy==2.5.5",
   "safetensors==0.8.0",
