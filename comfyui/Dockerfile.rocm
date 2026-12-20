@@ -50,8 +50,9 @@ ENV PIP_CONSTRAINT=/etc/pip-constraints.txt
 RUN git clone --branch ${COMFYUI_REF} --depth 1 \
         https://github.com/comfyanonymous/ComfyUI.git .
 
+# AMD's system packages can already satisfy ComfyUI's unversioned filelock requirement.
 RUN python -m pip install --no-cache-dir \
-        --only-binary=comfy-kitchen,comfy-aimdo -r requirements.txt
+        --only-binary=comfy-kitchen,comfy-aimdo -r requirements.txt "filelock>=4.7.0"
 
 RUN groupadd --system --gid 10001 comfyui && \
     useradd --system --uid 10001 --gid comfyui \

@@ -8,9 +8,9 @@ binding. There is no custom HTTP API, copied forecasting loop or CPU fallback.
 | cpu | 3.13.18 / Debian bookworm | PyTorch 2.14.1+cpu | external upstream checkpoint |
 | cuda | same | PyTorch 2.14.1+cu130 | external upstream checkpoint |
 | rocm | same | PyTorch 2.14.1+rocm7.2 | external upstream checkpoint |
-| openvino | same | OpenVINO 2026.4.1 | external model-specific v2 graphs |
+| openvino | same | OpenVINO 2026.5.1 | external model-specific v2 graphs |
 
-OpenVINO retains PyTorch 2.13.0+cpu for unchanged upstream normalization,
+OpenVINO retains PyTorch 2.16.0+cpu for unchanged upstream normalization,
 categorical handling and refinement. It does not load PyTorch neural weights.
 Export tooling has a separate environment and is not included in runtime images.
 All five frozen environments are checked in CI. Installed dependency versions

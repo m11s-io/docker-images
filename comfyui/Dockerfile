@@ -25,7 +25,7 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates=20250419~deb12u2 \
         gcc=4:12.2.0-3 \
-        libc6-dev=2.36-9+deb12u14 \
+        libc6-dev=2.36-9+deb12u15 \
         git=1:2.39.5-0+deb12u3 \
         libx11-6=2:1.8.4-2+deb12u2 \
         libxcb1=1.15-1 \

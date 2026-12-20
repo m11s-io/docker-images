@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 ARG TIMESTRAL_VERSION=1.0.0
-ARG PYTHON_BASE=python:3.13.18-slim-bookworm@sha256:281d39ff02e3b389401586134ff9e6572954687822a58055ec07a60ded4e0b7f
+ARG PYTHON_BASE=python:3.13.18-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7
 
 FROM ${PYTHON_BASE} AS runtime
 # The large ROCm wheel set is installed in-place: a second full venv snapshot
@@ -22,7 +22,7 @@ COPY dependencies/rocm/pyproject.toml dependencies/rocm/uv.lock ./
 COPY check_version.py ./
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git libatomic1 gcc libc6-dev \
-    && /usr/local/bin/python -m pip install --no-cache-dir uv==0.13.6 \
+    && /usr/local/bin/python -m pip install --no-cache-dir uv==0.14.0 \
     && uv sync --frozen --no-dev \
     && /opt/venv/bin/python check_version.py "$TIMESTRAL_VERSION" \
     && /usr/local/bin/python -m pip uninstall -y uv \

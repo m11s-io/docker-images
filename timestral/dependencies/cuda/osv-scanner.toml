@@ -1,0 +1,19 @@
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403"
+ignoreUntil = 2027-01-03
+reason = "KServe requires orjson. No fixed release as of 2026-12-20. Remove when patched."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4404"
+ignoreUntil = 2027-01-03
+reason = "KServe requires orjson. No fixed release as of 2026-12-20. Remove when patched."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405"
+ignoreUntil = 2027-01-03
+reason = "KServe requires orjson. No fixed release as of 2026-12-20. Remove when patched."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406"
+ignoreUntil = 2027-01-03
+reason = "KServe requires orjson. No fixed release as of 2026-12-20. Remove when patched."
