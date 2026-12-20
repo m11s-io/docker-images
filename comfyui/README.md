@@ -88,16 +88,14 @@ an actual NVIDIA GPU.
 ## AMD ROCm image
 
 `Dockerfile.rocm` targets Radeon AI PRO R9700 (`gfx1201`, 32 GiB per GPU)
-with ROCm 10.1.0, PyTorch 2.14.0 and Python 3.14 on Ubuntu 26.04. The base
+with ROCm 10.2.0, PyTorch 2.15.0 and Python 3.14 on Ubuntu 26.04. The base
 is AMD's digest-pinned PyTorch image. `requirements-rocm.txt` records its exact
 Torch/TorchVision/ROCm identities, including AMD's matching TorchVision
-`0.29.0a0` build. These pins and the inherited ROCm library pins constrain
+`0.29.2` build. These pins and the inherited ROCm library pins constrain
 ComfyUI dependency installation. The container uses UID/GID 10001.
 
 Sources: [AMD release notes](https://rocm.docs.amd.com/en/latest/about/release-notes.html)
 and [PyTorch installation](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html).
-ROCm 10.1 is the current documented stack; PyTorch 2.15 is newer than the
-2.14.0 pairing validated in AMD's 10.1 matrix.
 
 GitHub Actions builds and publishes this backend on main. `comfyui-rocm` is
 also available in manual workflow selection. Tags are `<upstream-version>-rocm`
