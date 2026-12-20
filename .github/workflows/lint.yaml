@@ -21,6 +21,6 @@ jobs:
         uses: immanuwell/dockerfile-roast@aa73c7a170beb780292b63a1d52025ce57092645  # 1.8.0
         with:
           files: .
-          image-tag: "1.7.0"
+          image-tag: "1.8.0"
           no-roast: "true"
           no-fail: "false"
