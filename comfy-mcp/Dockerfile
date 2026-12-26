@@ -7,7 +7,7 @@
 FROM python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS builder
 
 # renovate: datasource=github-tags depName=Comfy-Org/comfy-cli
-ARG COMFY_CLI_REF=v1.29.0
+ARG COMFY_CLI_REF=v1.31.0
 # renovate: datasource=github-tags depName=Comfy-Org/comfy-mcp
 ARG COMFY_MCP_REF=v0.11.0
 
