@@ -9,7 +9,7 @@
 FROM rocm/pytorch:rocm10.2.0_ubuntu26.04_py3.14_pytorch_release_2.15.0@sha256:968ac665057dc6c7d48957ce3198dbacd156a960e27f932641498c9de786c102 AS runtime
 
 # renovate: datasource=github-tags depName=Comfy-Org/ComfyUI
-ARG COMFYUI_REF=v0.49.0
+ARG COMFYUI_REF=v0.49.3
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
